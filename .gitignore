@@ -1,0 +1,5 @@
+analise
+*.o
+*.dSYM/
+.DS_Store
+tasks/

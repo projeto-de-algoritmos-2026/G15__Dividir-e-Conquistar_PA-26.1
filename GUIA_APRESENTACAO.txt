@@ -1,0 +1,188 @@
+================================================================================
+  GUIA DE APRESENTACAO - VIDEO
+  Analisador de Desempenho Academico (Dividir e Conquistar)
+  G15 - PA 26.1
+================================================================================
+
+Duracao sugerida: 5 a 8 minutos
+Formato: gravacao de tela + voz explicando
+
+================================================================================
+ROTEIRO
+================================================================================
+
+--- PARTE 1: INTRODUCAO (30-60 seg) -------------------------------------------
+
+Falar:
+- "Nosso projeto e um analisador de desempenho academico em C"
+- "Ele usa tres algoritmos de Dividir e Conquistar pra analisar notas de alunos"
+- "O programa roda no terminal com um menu interativo"
+
+Mostrar:
+- Compilar com `make` no terminal
+- Executar `./analise` e mostrar o menu principal
+
+-------------------------------------------------------------------------------
+
+--- PARTE 2: EXPLICAR O PROBLEMA (1-2 min) ------------------------------------
+
+Falar:
+- "O cenario e o seguinte: um professor tem uma turma e quer entender padroes"
+- "Quem ta com melhor media? Quem oscila muito nas notas? E quais alunos tem
+  desempenho parecido?"
+- "Cada uma dessas perguntas a gente resolve com um algoritmo D&C diferente"
+
+Mostrar:
+- Carregar dados de exemplo (opcao 6)
+- Listar alunos (opcao 2) pra mostrar os dados
+
+-------------------------------------------------------------------------------
+
+--- PARTE 3: MERGESORT - RANKING (1-2 min) ------------------------------------
+
+Falar:
+- "O primeiro algoritmo e o Mergesort pra ordenar por media"
+- "Ele divide o array de alunos pela metade, ordena cada metade recursivamente,
+  e depois faz o merge - juntando de volta em ordem"
+- "A complexidade e O(n log n) em todos os casos, diferente do bubble sort
+  que seria O(n²)"
+- "Reparem que ele mostra quantas comparacoes fez - com 10 alunos, foram 23.
+  Um algoritmo quadratico faria ate 45"
+
+Mostrar:
+- Rodar opcao 3 (Ranking)
+- Apontar a contagem de comparacoes
+- Opcional: abrir src/mergesort.c e mostrar brevemente a funcao merge()
+
+Pontos-chave do codigo pra mencionar:
+- A funcao merge() intercala dois subarrays ja ordenados
+- mergesort_rec() divide ao meio e chama a si mesma
+- Trabalha numa copia pra nao alterar a ordem original
+
+-------------------------------------------------------------------------------
+
+--- PARTE 4: CONTAGEM DE INVERSOES (1-2 min) ----------------------------------
+
+Falar:
+- "O segundo algoritmo conta inversoes na sequencia de notas de cada aluno"
+- "A ideia: se esperamos que o aluno melhore ao longo do semestre, toda vez
+  que uma nota anterior e maior que uma posterior, e uma inversao - uma queda"
+- "Por exemplo, [9.5, 8.0, 6.5, 5.0] tem 6 inversoes - o aluno so piorou"
+- "E [7.5, 8.0, 8.5, 9.0] tem 0 inversoes - desempenho consistentemente
+  crescente"
+- "O algoritmo e uma variante do Mergesort: durante o merge, quando um
+  elemento do lado direito e menor que um do esquerdo, isso indica inversoes.
+  Contamos quantos elementos da esquerda ainda faltam (meio - i + 1)"
+- "Isso da O(n log n). A forca bruta com dois fors seria O(n²)"
+
+Mostrar:
+- Rodar opcao 4 (Consistencia)
+- Apontar que Henrique Dias (9.5, 8.0, 6.5, 5.0) tem 6 inversoes = Irregular
+- Apontar que Ana Silva (7.5, 8.0, 8.5, 9.0) tem 0 = Consistente
+- Opcional: abrir src/inversoes.c e mostrar a linha do `inv += (meio - i + 1)`
+
+Pontos-chave do codigo pra mencionar:
+- merge_conta() e o merge modificado que acumula inversoes
+- Quando arr[j] < arr[i], todos os (meio - i + 1) elementos restantes
+  da esquerda formam inversao com arr[j]
+- Trabalha numa copia pra nao destruir a ordem original das notas
+
+-------------------------------------------------------------------------------
+
+--- PARTE 5: PAR DE PONTOS MAIS PROXIMOS (1-2 min) ----------------------------
+
+Falar:
+- "O terceiro algoritmo encontra os dois alunos com notas mais parecidas"
+- "A gente modela cada aluno como um ponto em R^k, onde k e o numero de notas.
+  Entao com 4 notas, cada aluno e um ponto em 4 dimensoes"
+- "A distancia euclidiana mede o quao diferentes sao os perfis"
+- "O algoritmo classico de par mais proximo com D&C funciona assim:
+  1) Ordena pela primeira coordenada
+  2) Divide ao meio
+  3) Resolve recursivamente cada metade
+  4) Pega a menor distancia (delta)
+  5) Verifica a faixa central - pontos perto da linha de divisao -
+     porque o par otimo pode cruzar a divisao"
+- "Complexidade O(n log n), contra O(n²) de comparar todo par possivel"
+
+Mostrar:
+- Rodar opcao 5 (Par mais similar)
+- Mostrar que Isabela Nunes e Ana Silva tem distancia 0.5
+  (as notas delas diferem so em uma: 8.0 vs 8.5 na terceira nota)
+- Mostrar a contagem de comparacoes de distancia
+
+Pontos-chave do codigo pra mencionar:
+- dist_euclidiana() calcula sqrt(soma dos quadrados das diferencas)
+- par_proximo_rec() divide, resolve recursivamente, checa a faixa
+- Na faixa central, so compara cada ponto com os 7 seguintes (otimizacao)
+- Adapta o classico 2D pra k dimensoes
+
+-------------------------------------------------------------------------------
+
+--- PARTE 6: DEMONSTRACAO COMPLETA (1 min) ------------------------------------
+
+Falar:
+- "Vou mostrar o fluxo completo agora"
+- "Vou cadastrar um aluno manualmente pra mostrar a validacao"
+
+Mostrar:
+- Cadastrar 1 aluno manualmente (opcao 1)
+- Tentar uma nota invalida (ex: 11.0) pra mostrar validacao
+- Carregar exemplo (opcao 6) e rodar todas as analises em sequencia
+
+-------------------------------------------------------------------------------
+
+--- PARTE 7: CONCLUSAO (30 seg) -----------------------------------------------
+
+Falar:
+- "Entao temos tres algoritmos de Dividir e Conquistar aplicados num contexto
+  real de analise academica"
+- "Todos implementados do zero em C, sem usar bibliotecas externas"
+- "A complexidade O(n log n) dos tres e significativamente melhor que as
+  alternativas quadraticas"
+
+================================================================================
+DICAS PRA GRAVACAO
+================================================================================
+
+1. Aumentar fonte do terminal antes de gravar (cmd + pra Mac, ctrl + pra Linux)
+2. Usar fundo escuro no terminal pra melhor leitura
+3. Falar devagar ao explicar os algoritmos
+4. Se travar, pode cortar na edicao - ninguem precisa saber
+5. Nao precisa mostrar todo o codigo, so trechos-chave de cada algoritmo
+6. Se der tempo, pode comparar brevemente com forca bruta:
+   "Se fosse O(n²), com 10 alunos seriam ate 45 comparacoes; com Mergesort
+   foram 23. A diferenca cresce muito com n grande"
+
+================================================================================
+PERGUNTAS QUE O PROFESSOR PODE FAZER
+================================================================================
+
+P: Por que usar Mergesort e nao Quicksort?
+R: Mergesort garante O(n log n) no pior caso. Quicksort pode degenerar pra
+   O(n²). Alem disso, Mergesort e estavel (preserva ordem relativa de
+   elementos iguais).
+
+P: Como funciona a contagem de inversoes no merge?
+R: No merge, quando o elemento do lado direito e menor, significa que ele
+   forma inversao com TODOS os elementos restantes do lado esquerdo. Entao
+   somamos (meio - i + 1) de uma vez, em vez de contar uma a uma.
+
+P: Por que nao comparar todos os pares de pontos (forca bruta)?
+R: Forca bruta e O(n²) - com 1000 alunos seriam ~500 mil comparacoes.
+   Com D&C e O(n log n) - cerca de 10 mil. Escala muito melhor.
+
+P: O que e a "faixa central" no par mais proximo?
+R: Depois de resolver cada metade, o par otimo pode ter um ponto de cada
+   lado da divisao. A faixa central contem os pontos cuja primeira coordenada
+   esta a menos de delta (a melhor distancia ate agora) do ponto de divisao.
+   Dentro dessa faixa, cada ponto so precisa ser comparado com os proximos
+   7 (em 2D) ou poucos vizinhos (em kD).
+
+P: Como adaptaram o algoritmo classico (2D) pra multiplas dimensoes?
+R: A divisao continua sendo pela primeira coordenada, e a faixa central tambem.
+   A diferenca e que a distancia euclidiana agora soma quadrados em k dimensoes
+   em vez de 2. Na faixa, comparamos com mais vizinhos (usamos 7 como limite
+   pratico que funciona bem empiricamente).
+
+================================================================================
