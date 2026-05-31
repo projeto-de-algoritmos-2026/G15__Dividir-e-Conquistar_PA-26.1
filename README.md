@@ -251,3 +251,4 @@ Onde n = numero de alunos (para Mergesort e Par Proximo) ou n = numero de notas 
 
 - CORMEN, T. H. et al. **Introduction to Algorithms** (CLRS), 3rd ed. Cap. 2 (Mergesort), Cap. 33.4 (Closest Pair).
 - Notas de aula de Projeto de Algoritmos — UnB, 2026/1.
+
