@@ -5,6 +5,7 @@
 #include "mergesort.h"
 #include "inversoes.h"
 #include "par_proximo.h"
+#include "selecao.h"
 
 static Aluno turma[MAX_ALUNOS];
 static int total_alunos = 0;
@@ -283,6 +284,50 @@ static void carregar_exemplo(void) {
     printf("\n  Dados de exemplo carregados: 10 alunos com 4 notas cada.\n");
 }
 
+static void top_k_alunos(void) {
+    int k, i;
+    Aluno *copia;
+
+    if (total_alunos == 0) {
+        printf("\n  Nenhum aluno cadastrado.\n");
+        return;
+    }
+
+    printf("\n  === TOP K ALUNOS (Nota de Corte) ===\n");
+    printf("\n  Digite o numero de vagas (K): ");
+    
+    if (scanf("%d", &k) != 1) {
+        printf("  Valor invalido.\n");
+        limpar_buffer();
+        return;
+    }
+    limpar_buffer();
+
+    if (k < 1 || k > total_alunos) {
+        printf("\n  Erro: K deve estar entre 1 e %d (total de alunos cadastrados).\n", total_alunos);
+        return;
+    }
+
+    copia = (Aluno *)malloc(total_alunos * sizeof(Aluno));
+    for (i = 0; i < total_alunos; i++)
+        copiar_aluno(&copia[i], &turma[i]);
+
+    Aluno aluno_corte = encontrar_top_k(copia, total_alunos, k);
+
+    printf("\n  -> A nota de corte (mediana das medianas) foi: %.2f (Aluno: %s)\n", aluno_corte.media, aluno_corte.nome);
+    printf("\n  === LISTA DE APROVADOS (Top %d) ===\n\n", k);
+    
+    // Como a função partiu o array, os 'k' primeiros já são os Top K 
+    // (não necessariamente ordenados entre si, mas eles são os K melhores)
+    for (i = 0; i < k; i++) {
+        printf("  - %-20s  Media: %.2f\n", copia[i].nome, copia[i].media);
+    }
+    
+    printf("\n  Algoritmo: Mediana das Medianas (O(n))\n");
+
+    free(copia);
+}
+
 static void exibir_menu(void) {
     printf("\n");
     printf("  =========================================\n");
@@ -295,7 +340,8 @@ static void exibir_menu(void) {
     printf("  [3] Ranking por media (Mergesort)\n");
     printf("  [4] Analise de consistencia (Inversoes)\n");
     printf("  [5] Par de alunos mais similar (Par Proximo)\n");
-    printf("  [6] Carregar dados de exemplo\n");
+    printf("  [6] Top K Alunos / Nota de Corte (Mediana das Medianas)\n");
+    printf("  [7] Carregar dados de exemplo\n");
     printf("  [0] Sair\n");
     printf("\n");
     printf("  Opcao: ");
@@ -313,33 +359,34 @@ int main(void) {
             continue;
         }
         limpar_buffer();
-
-        switch (opcao) {
-            case 1:
-                cadastrar_aluno();
-                break;
-            case 2:
-                listar_alunos();
-                break;
-            case 3:
-                ranking_mergesort();
-                break;
-            case 4:
-                analise_consistencia();
-                break;
-            case 5:
-                par_mais_similar();
-                break;
-            case 6:
-                carregar_exemplo();
-                break;
-            case 0:
-                printf("\n  Encerrando. Ate mais!\n\n");
-                return 0;
-            default:
-                printf("\n  Opcao invalida.\n");
-                break;
-        }
+switch (opcao) {
+    case 1:
+        cadastrar_aluno();
+        break;
+    case 2:
+        listar_alunos();
+        break;
+    case 3:
+        ranking_mergesort();
+        break;
+    case 4:
+        analise_consistencia();
+        break;
+    case 5:
+        par_mais_similar();
+        break;
+    case 6:
+        top_k_alunos();
+        break;
+    case 7:
+        carregar_exemplo();
+        break;
+    case 0:
+        printf("\n  Saindo...\n\n");
+        return 0;
+    default:
+        printf("\n  Opcao invalida!\n");
+}
     }
 
     return 0;

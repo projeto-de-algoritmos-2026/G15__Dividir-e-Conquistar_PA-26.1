@@ -1,5 +1,5 @@
-#include <stdlib.h>
 #include "mergesort.h"
+#include <stdlib.h>
 
 static long merge(Aluno arr[], int esq, int meio, int dir) {
     int n1 = meio - esq + 1;
@@ -59,6 +59,7 @@ static long mergesort_rec(Aluno arr[], int esq, int dir) {
 }
 
 long mergesort_ranking(Aluno arr[], int n) {
-    if (n <= 1) return 0;
+    if (n <= 1)
+        return 0;
     return mergesort_rec(arr, 0, n - 1);
 }
