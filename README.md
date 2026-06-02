@@ -12,7 +12,7 @@
 
 ## Vídeo de Apresentação
 
-[Assista no YouTube](URL_DO_VIDEO_AQUI)
+[Assista no YouTube](https://youtu.be/itHf-2vWhkM)
 
 ## Sobre
 
